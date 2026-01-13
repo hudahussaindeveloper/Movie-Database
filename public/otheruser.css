@@ -1,58 +1,362 @@
-title {
-    color: rgb(248, 200, 136);
-    display: block;
-    align-content: center;
+/* ========================================
+   MovieDB - Other User Profile Page
+   Popcorn Box Theme
+   ======================================== */
+
+@import url('base.css');
+
+/* Profile Header */
+.profile-header {
+    background: linear-gradient(135deg, var(--red-dark) 0%, var(--red-primary) 100%);
+    padding: var(--spacing-xxl) var(--spacing-xl);
+    text-align: center;
+    color: var(--white-cream);
+    position: relative;
 }
 
-
-h4,h1 {
-    color: rgb(207, 181, 64);
-    display: block;
-    align-content: center;
-    text-align: center;
-    text-decoration: underline;
-
+.profile-header::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: repeating-linear-gradient(
+        90deg,
+        var(--yellow-primary) 0px,
+        var(--yellow-primary) 30px,
+        var(--red-dark) 30px,
+        var(--red-dark) 60px
+    );
 }
 
-#main {
-    text-align: center;
-    display: block;
+/* User Avatar */
+.user-avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--yellow-light) 0%, var(--yellow-primary) 100%);
+    margin: 0 auto var(--spacing-lg);
+    display: flex;
     align-items: center;
+    justify-content: center;
+    color: var(--gray-dark);
+    font-size: 3rem;
+    font-weight: 700;
+    border: 4px solid var(--white-cream);
+    box-shadow: var(--shadow-strong);
 }
 
-#header {
-    background-color: rgb(161, 116, 56);
-    padding: 10px;
-    color: rgb(243, 224, 224);
+h1 {
+    color: var(--white-cream);
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    margin-bottom: var(--spacing-sm);
 }
 
-a, a:link {
-    color: rgb(136, 108, 108);
-
+h4 {
+    color: var(--yellow-light);
+    font-weight: 400;
     text-decoration: none;
-    background-color: rgb(161, 116, 56);
-    color: rgb(243, 224, 224);
-    padding: 10px;
-    border-radius: 15px 15px 15px 15px;
-  }
+    margin-bottom: var(--spacing-md);
+}
 
+/* Follow Button */
+.follow-btn-large {
+    background: linear-gradient(180deg, var(--yellow-light) 0%, var(--yellow-primary) 100%);
+    color: var(--gray-dark);
+    border: 2px solid var(--yellow-dark);
+    padding: var(--spacing-md) var(--spacing-xxl);
+    font-size: 1.1rem;
+    margin-top: var(--spacing-md);
+}
 
+.follow-btn-large:hover {
+    background: var(--white-cream);
+    color: var(--red-primary);
+    border-color: var(--white-cream);
+}
+
+.follow-btn-large.following {
+    background: transparent;
+    color: var(--white-cream);
+    border-color: var(--white-cream);
+}
+
+.follow-btn-large.following:hover {
+    background: var(--red-light);
+    border-color: var(--red-light);
+}
+
+/* Main Content */
+#main {
+    padding: var(--spacing-xl);
+    text-align: center;
+    color: var(--text-primary);
+}
+
+/* Stats Row */
+.profile-stats {
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-xl);
+    margin: var(--spacing-lg) 0;
+    flex-wrap: wrap;
+}
+
+.stat {
+    text-align: center;
+}
+
+.stat-value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--yellow-primary);
+    display: block;
+}
+
+.stat-label {
+    font-size: 0.85rem;
+    color: var(--white-cream);
+    opacity: 0.8;
+}
+
+/* Content Sections */
 #following, #watch, #recc, #notif, #people {
-    color: rgb(136, 108, 108);
-    background-color: transparent;
+    background: var(--white-pure);
+    padding: var(--spacing-lg);
+    border-radius: var(--radius-lg);
+    margin-bottom: var(--spacing-lg);
+    box-shadow: var(--shadow-soft);
+    text-align: left;
     text-decoration: none;
-    text-align: center;
-    display: block;
+    color: var(--text-primary);
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+#following {
+    border-left: 4px solid var(--red-primary);
+}
+
+#watch {
+    border-left: 4px solid var(--yellow-primary);
+}
+
+#recc {
+    border-left: 4px solid var(--red-light);
+}
+
+#notif {
+    border-left: 4px solid var(--yellow-dark);
+}
+
+#people {
+    border-left: 4px solid var(--red-primary);
+}
+
+/* Section Headers */
+.section-header {
+    display: flex;
     align-items: center;
-    text-justify: left;
+    justify-content: space-between;
+    margin-bottom: var(--spacing-md);
+    padding-bottom: var(--spacing-sm);
+    border-bottom: 1px solid var(--gray-light);
 }
 
+.section-header h4 {
+    color: var(--red-primary);
+    margin: 0;
+    text-align: left;
+}
+
+.section-count {
+    background: var(--gray-light);
+    color: var(--text-secondary);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-radius: var(--radius-full);
+    font-size: 0.85rem;
+}
+
+/* List Items */
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+li {
+    padding: var(--spacing-sm) 0;
+    border-bottom: 1px solid var(--gray-light);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+
+li:last-child {
+    border-bottom: none;
+}
+
+/* Item Links */
+li a {
+    flex: 1;
+    background: transparent;
+    color: var(--red-primary);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    box-shadow: none;
+    text-align: left;
+}
+
+li a:hover {
+    background: var(--yellow-light);
+    color: var(--gray-dark);
+    box-shadow: none;
+    transform: none;
+}
+
+/* Buttons */
 button {
-    color: rgb(136, 108, 108);
-    background-color: transparent;
-    text-decoration: none;
+    padding: var(--spacing-xs) var(--spacing-md);
+    font-size: 0.85rem;
 }
 
-#main {
-    color: rgb(136, 108, 108);
+/* Activity Feed */
+.activity-feed {
+    max-width: 800px;
+    margin: var(--spacing-xl) auto;
+}
+
+.activity-item {
+    background: var(--white-pure);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-md);
+    margin-bottom: var(--spacing-md);
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-md);
+    box-shadow: var(--shadow-soft);
+}
+
+.activity-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--red-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--white-cream);
+    flex-shrink: 0;
+}
+
+.activity-icon.review {
+    background: var(--yellow-primary);
+    color: var(--gray-dark);
+}
+
+.activity-icon.watchlist {
+    background: var(--red-primary);
+}
+
+.activity-icon.follow {
+    background: var(--yellow-dark);
+    color: var(--gray-dark);
+}
+
+.activity-content {
+    flex: 1;
+}
+
+.activity-text {
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-xs);
+}
+
+.activity-text a {
+    background: transparent;
+    color: var(--red-primary);
+    padding: 0;
+    box-shadow: none;
+    display: inline;
+}
+
+.activity-text a:hover {
+    color: var(--yellow-dark);
+    background: transparent;
+}
+
+.activity-time {
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+}
+
+/* Reviews by this User */
+.user-reviews {
+    max-width: 800px;
+    margin: var(--spacing-xl) auto;
+}
+
+.review-preview {
+    background: var(--white-pure);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-lg);
+    margin-bottom: var(--spacing-md);
+    box-shadow: var(--shadow-soft);
+    border-left: 4px solid var(--yellow-primary);
+}
+
+.review-preview:hover {
+    border-left-color: var(--red-primary);
+}
+
+.review-movie-title {
+    font-weight: 600;
+    color: var(--gray-dark);
+    margin-bottom: var(--spacing-xs);
+}
+
+.review-rating {
+    display: inline-block;
+    background: var(--yellow-primary);
+    color: var(--gray-dark);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-radius: var(--radius-full);
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: var(--spacing-sm);
+}
+
+.review-excerpt {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+/* Empty State */
+.empty-section {
+    text-align: center;
+    padding: var(--spacing-xl);
+    color: var(--text-secondary);
+}
+
+.empty-section p {
+    margin: 0;
+}
+
+/* Mutual Connections */
+.mutual-info {
+    background: linear-gradient(90deg, var(--yellow-light) 0%, var(--white-pure) 100%);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-md);
+    margin-bottom: var(--spacing-lg);
+    text-align: center;
+}
+
+.mutual-info p {
+    margin: 0;
+    color: var(--gray-dark);
+}
+
+.mutual-info strong {
+    color: var(--red-primary);
 }

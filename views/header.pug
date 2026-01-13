@@ -1,8 +1,27 @@
-div#header
-    a#account(href="/logout") Log Out
-    |
-    |
-    a#search(href="/search") Search
-    |
-    |
-    a#contribute(href="/contribute") Contribute
+nav#header
+    .header-container
+        a.logo(href="/") 
+            span.logo-icon M
+            span.logo-text MooVie DB
+
+        .nav-links
+            if session && session.loggedIn
+                a.nav-link(href="/users/" + session.userId)
+                    span.nav-icon
+                    | Profile
+                a.nav-link(href="/search")
+                    span.nav-icon
+                    | Search
+                a.nav-link(href="/contribute")
+                    span.nav-icon
+                    | Contribute
+                a.nav-link.logout(href="/logout")
+                    span.nav-icon
+                    | Log Out
+            else
+                a.nav-link(href="/search")
+                    span.nav-icon
+                    | Search
+                a.nav-link(href="/login")
+                    span.nav-icon
+                    | Log In

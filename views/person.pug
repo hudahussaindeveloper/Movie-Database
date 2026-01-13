@@ -1,62 +1,119 @@
-html
+doctype html
+html(lang="en")
     head
-        link(rel="stylesheet", href="/person.css")
-        title MooVie Database
-body
-    include header
-        |
-        |
-        a#movies(href="/users/"+session.userId) Profile
-    br
-    if session.loggedIn
-        if person.following
-            div
-                button(type='button' class="removePeopleFollow" value=""+session.userId+","+person._id id="removePerson")
-                    | Unfollow
-        else    
-            form(action="/users/"+session.userId+"/followedPeople" method="POST") 
-                input(type="hidden" name="personId" value=person._id)
-                button(type="submit") Follow Person
-    div#main
-    h1= person.Name 
-    br
-    if person.Wrote.length > 0
-        h3 Wrote 
-        div#wrote
-            for movie in person.Wrote 
-                a(href="/movies/"+movie._id) #{movie.Title}
-                br
-                br
-                br
-    if person.Acted.length > 0
-        h3 Acted 
-        div#acted
-            for movie in person.Acted 
-                a(href="/movies/"+movie._id) #{movie.Title}
-                br
-                br
-                br
+        meta(charset="UTF-8")
+        meta(name="viewport" content="width=device-width, initial-scale=1.0")
+        link(rel="stylesheet" href="/base.css")
+        link(rel="stylesheet" href="/person.css")
+        title= person.Name + " - MooVie Database"
 
+    body
+        include header
 
-    
-    if person.Directed.length > 0
-        div#directed
-            h3 Directed 
-            br
-            for movie in person.Directed 
-                a(href="/movies/"+movie._id) #{movie.Title}
-                br
-                br
-                br
-    
-    if person.frequentCollaborators.length > 0
-        h4 Frequent Collaborators
-        br
-        div#frequentCollaborators
-            for p in person.frequentCollaborators
-                a(href="/people/"+p._id) #{p.Name}
-                br
-                br
-                br
+        //- Person Header
+        .person-hero
+            .person-avatar-large
+                span= person.Name.charAt(0).toUpperCase()
+            h1= person.Name
+            
+            //- Role Badges
+            .person-roles
+                if person.Acted && person.Acted.length > 0
+                    span.role-badge.actor Actor
+                if person.Directed && person.Directed.length > 0
+                    span.role-badge.director Director
+                if person.Wrote && person.Wrote.length > 0
+                    span.role-badge.writer Writer
 
-script(src='/person.js')
+            //- Stats
+            .person-stats
+                if person.Acted && person.Acted.length > 0
+                    .stat-box
+                        span.number= person.Acted.length
+                        span.label Films Acted
+                if person.Directed && person.Directed.length > 0
+                    .stat-box
+                        span.number= person.Directed.length
+                        span.label Films Directed
+                if person.Wrote && person.Wrote.length > 0
+                    .stat-box
+                        span.number= person.Wrote.length
+                        span.label Films Written
+
+            //- Follow Button
+            if session && session.loggedIn
+                .follow-actions
+                    if person.following
+                        button.follow-btn.following(
+                            type="button"
+                            class="removePeopleFollow"
+                            value=session.userId + "," + person._id
+                            id="removePerson"
+                        )
+                            | Following
+                    else
+                        form(action="/users/" + session.userId + "/followedPeople" method="POST")
+                            input(type="hidden" name="personId" value=person._id)
+                            button.follow-btn(type="submit")
+                                | Follow
+
+        main#main
+            //- Filmography Sections
+            .filmography-container
+                
+                //- Directed
+                if person.Directed && person.Directed.length > 0
+                    section#directed.filmography-section
+                        h3.section-title
+                            span.section-icon
+                            | Directed
+                        .movies-list
+                            each movie in person.Directed
+                                a.movie-item(href="/movies/" + movie._id)
+                                    span.movie-title= movie.Title
+                                    if movie.Year
+                                        span.year-badge= movie.Year
+
+                //- Wrote
+                if person.Wrote && person.Wrote.length > 0
+                    section#wrote.filmography-section
+                        h3.section-title
+                            span.section-icon
+                            | Wrote
+                        .movies-list
+                            each movie in person.Wrote
+                                a.movie-item(href="/movies/" + movie._id)
+                                    span.movie-title= movie.Title
+                                    if movie.Year
+                                        span.year-badge= movie.Year
+
+                //- Acted
+                if person.Acted && person.Acted.length > 0
+                    section#acted.filmography-section
+                        h3.section-title
+                            span.section-icon
+                            | Acted In
+                        .movies-list
+                            each movie in person.Acted
+                                a.movie-item(href="/movies/" + movie._id)
+                                    span.movie-title= movie.Title
+                                    if movie.Year
+                                        span.year-badge= movie.Year
+
+                //- Frequent Collaborators
+                if person.frequentCollaborators && person.frequentCollaborators.length > 0
+                    section#frequentCollaborators.filmography-section.collaborators
+                        h3.section-title
+                            span.section-icon
+                            | Frequent Collaborators
+                        .collaborators-grid
+                            each collab in person.frequentCollaborators
+                                a.collaborator-card(href="/people/" + collab._id)
+                                    .collab-avatar
+                                        span= collab.Name.charAt(0).toUpperCase()
+                                    .collab-info
+                                        span.name= collab.Name
+                                        if collab.count
+                                            span.count #{collab.count} films together
+
+        script(src="/person.js")

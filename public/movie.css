@@ -1,94 +1,297 @@
-title {
-    color: rgb(248, 200, 136);
-    display: block;
-    align-content: center;
+/* ========================================
+   MovieDB - Single Movie Page
+   Popcorn Box Theme
+   ======================================== */
+
+@import url('base.css');
+
+/* Movie Hero Section */
+.movie-hero {
+    background: linear-gradient(135deg, var(--red-dark) 0%, var(--black-theater) 100%);
+    padding: var(--spacing-xxl) var(--spacing-xl);
+    color: var(--white-cream);
 }
 
+.movie-hero-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: var(--spacing-xl);
+    align-items: start;
+}
 
-h3,h4, h1,h5 {
-    color: rgb(207, 181, 64);
+/* Poster */
+#i, .movie-poster {
+    width: 100%;
+    max-width: 300px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-strong);
     display: block;
-    align-content: center;
+    margin: 0 auto var(--spacing-lg);
+}
+
+/* Main Info */
+#main {
+    padding: var(--spacing-xl);
+}
+
+h1 {
+    color: var(--red-primary);
+    font-size: 2.5rem;
     text-align: center;
-    text-decoration: underline;
-
+    margin-bottom: var(--spacing-sm);
+    text-shadow: 2px 2px 0 var(--yellow-primary);
 }
 
-#main, #directors, #actors, #writers,#plot,#awards,#genres,#similar {
-    display: block;
-    align-content: center;
+h3, h4, h5 {
     text-align: center;
-    text-decoration: underline;
-}
-
-#i {
-    display: block;
-    margin-left: auto;
-    margin-right: auto
-}
-#awards, #plot {
-    color: rgb(161, 116, 56);
-}
-#header {
-    background-color: rgb(161, 116, 56);
-    padding: 10px;
-    color: rgb(243, 224, 224);
-}
-
-a, a:link {
-    color: rgb(136, 108, 108);
-
     text-decoration: none;
-    background-color: rgb(161, 116, 56);
-    color: rgb(243, 224, 224);
-    padding: 10px;
-    border-radius: 15px 15px 15px 15px;
-  }
+    margin-bottom: var(--spacing-md);
+}
 
+h3 {
+    color: var(--red-primary);
+    font-size: 1.4rem;
+    border-bottom: 2px solid var(--yellow-primary);
+    padding-bottom: var(--spacing-sm);
+    display: inline-block;
+}
 
-button {
-    color: rgb(136, 108, 108);
-    background-color: transparent;
+h4 {
+    color: var(--yellow-dark);
+    font-size: 1.1rem;
+}
+
+h5 {
+    color: var(--text-secondary);
+    font-size: 1rem;
+    font-weight: 400;
+}
+
+/* Sections */
+#directors, #actors, #writers, #genres, #similar {
+    text-align: center;
+    margin-bottom: var(--spacing-xl);
     text-decoration: none;
 }
 
-#r {
-    display: block;
-    align-content: left;
+/* Plot & Awards */
+#plot, #awards {
+    background: var(--white-pure);
+    padding: var(--spacing-lg);
+    border-radius: var(--radius-lg);
+    margin: var(--spacing-lg) auto;
+    max-width: 800px;
     text-align: left;
-    text-decoration: underline;
+    text-decoration: none;
+    box-shadow: var(--shadow-soft);
+    border-left: 4px solid var(--red-primary);
 }
 
+#plot {
+    color: var(--text-primary);
+    line-height: 1.8;
+    font-size: 1.05rem;
+}
+
+#awards {
+    background: linear-gradient(135deg, var(--yellow-light) 0%, var(--white-pure) 100%);
+    border-left-color: var(--yellow-dark);
+    color: var(--gray-dark);
+}
+
+#awards::before {
+    content: 'Awards';
+    display: block;
+    font-weight: 700;
+    color: var(--yellow-dark);
+    margin-bottom: var(--spacing-sm);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* People Links Grid */
+.people-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--spacing-sm);
+    margin-top: var(--spacing-md);
+}
+
+/* Reviews Section */
+#r {
+    text-align: left;
+    text-decoration: none;
+    max-width: 800px;
+    margin: var(--spacing-xl) auto;
+}
+
+.reviews-section {
+    margin-top: var(--spacing-xxl);
+}
+
+.reviews-section h3 {
+    text-align: center;
+    display: block;
+    margin-bottom: var(--spacing-lg);
+}
+
+/* Review Cards */
 dt {
-    background-color: rgb(161, 116, 56);
-    padding: 10px;
+    background: linear-gradient(90deg, var(--red-primary) 0%, var(--red-light) 100%);
+    color: var(--white-cream);
+    padding: var(--spacing-md) var(--spacing-lg);
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
+    font-weight: 600;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+dt .rating {
+    background: var(--yellow-primary);
+    color: var(--gray-dark);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-radius: var(--radius-full);
+    font-size: 0.85rem;
 }
 
 dd {
-    display: block;
-    align-content: right;
-    text-align: right;
-    text-decoration: underline;
+    background: var(--gray-light);
+    padding: var(--spacing-lg);
+    border-radius: 0 0 var(--radius-md) var(--radius-md);
+    margin-bottom: var(--spacing-lg);
+    color: var(--text-primary);
+    text-align: left;
+    text-decoration: none;
+    line-height: 1.7;
 }
 
+/* Add Review Form */
 #addReview {
-    color: rgb(161, 116, 56);
-    height:200px;
-    font-size:14pt;
+    background: var(--white-pure);
+    padding: var(--spacing-xl);
+    border-radius: var(--radius-lg);
+    margin-top: var(--spacing-xl);
+    box-shadow: var(--shadow-soft);
+    border-top: 4px solid var(--yellow-primary);
+}
+
+#addReview h4 {
+    color: var(--red-primary);
+    margin-bottom: var(--spacing-lg);
 }
 
 #review {
-    height:100px;
-    width: 400px;
-    font-size:8pt;
+    width: 100%;
+    min-height: 120px;
+    padding: var(--spacing-md);
+    border: 2px solid var(--gray-medium);
+    border-radius: var(--radius-md);
+    font-size: 1rem;
+    resize: vertical;
+    margin-bottom: var(--spacing-md);
 }
 
-input {
-    color: rgb(136, 108, 108);
-    background-color: transparent;
-    text-decoration: none;
+#review:focus {
+    border-color: var(--red-primary);
+    box-shadow: 0 0 0 3px rgba(196, 30, 58, 0.2);
+    outline: none;
 }
 
+/* Hidden Fields */
 #userId, #movieId {
     display: none;
+}
+
+/* Rating Input */
+input[type="number"] {
+    width: 80px;
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+/* Similar Movies Grid */
+#similar {
+    margin-top: var(--spacing-xxl);
+    padding-top: var(--spacing-xl);
+    border-top: 2px dashed var(--gray-medium);
+}
+
+.similar-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-lg);
+}
+
+/* Watchlist Button */
+.watchlist-btn {
+    background: linear-gradient(180deg, var(--yellow-light) 0%, var(--yellow-primary) 100%);
+    color: var(--gray-dark);
+    border: 2px solid var(--yellow-dark);
+    padding: var(--spacing-md) var(--spacing-xl);
+    font-size: 1rem;
+    margin: var(--spacing-lg) auto;
+    display: block;
+}
+
+.watchlist-btn:hover {
+    background: var(--red-primary);
+    color: var(--white-cream);
+    border-color: var(--red-dark);
+}
+
+.watchlist-btn.added {
+    background: var(--gray-light);
+    color: var(--text-secondary);
+    border-color: var(--gray-medium);
+}
+
+/* Movie Meta Info */
+.movie-meta {
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-lg);
+    flex-wrap: wrap;
+    margin: var(--spacing-lg) 0;
+    color: var(--text-secondary);
+}
+
+.meta-item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+}
+
+.meta-item strong {
+    color: var(--red-primary);
+}
+
+/* Average Rating Display */
+.avg-rating {
+    background: var(--yellow-primary);
+    color: var(--gray-dark);
+    padding: var(--spacing-md) var(--spacing-xl);
+    border-radius: var(--radius-lg);
+    text-align: center;
+    display: inline-block;
+    margin: var(--spacing-lg) auto;
+    box-shadow: var(--shadow-soft);
+}
+
+.avg-rating .number {
+    font-size: 2.5rem;
+    font-weight: 700;
+    display: block;
+}
+
+.avg-rating .label {
+    font-size: 0.85rem;
+    opacity: 0.8;
 }

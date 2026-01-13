@@ -1,58 +1,220 @@
-title {
-    color: rgb(248, 200, 136);
-    display: block;
-    align-content: center;
-}
+/* ========================================
+   MovieDB - People List Page
+   Popcorn Box Theme
+   ======================================== */
 
+@import url('base.css');
 
-h4,h1 {
-    color: rgb(207, 181, 64);
-    display: block;
-    align-content: center;
+/* Page Title */
+h1 {
     text-align: center;
-    text-decoration: underline;
-
+    margin-bottom: var(--spacing-lg);
 }
 
-#main {
+h4 {
+    color: var(--red-primary);
     text-align: center;
-    display: block;
-    align-items: center;
-}
-
-#header {
-    background-color: rgb(161, 116, 56);
-    padding: 10px;
-    color: rgb(243, 224, 224);
-}
-
-a, a:link {
-    color: rgb(136, 108, 108);
-
     text-decoration: none;
-    background-color: rgb(161, 116, 56);
-    color: rgb(243, 224, 224);
-    padding: 10px;
-    border-radius: 15px 15px 15px 15px;
-  }
+    margin-bottom: var(--spacing-md);
+}
 
+/* Main Content */
+#main {
+    padding: var(--spacing-xl);
+    text-align: center;
+    color: var(--text-primary);
+}
 
+/* People Grid */
+.people-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: var(--spacing-lg);
+    padding: var(--spacing-lg) 0;
+}
+
+/* Person Card */
+.person-card {
+    background: var(--white-pure);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-xl);
+    text-align: center;
+    box-shadow: var(--shadow-soft);
+    transition: all var(--transition-normal);
+    position: relative;
+    overflow: hidden;
+}
+
+.person-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--red-primary);
+    transform: scaleX(0);
+    transition: transform var(--transition-normal);
+}
+
+.person-card:hover::before {
+    transform: scaleX(1);
+}
+
+.person-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-strong);
+}
+
+/* Person Avatar Placeholder */
+.person-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--red-light) 0%, var(--red-primary) 100%);
+    margin: 0 auto var(--spacing-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--white-cream);
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.person-name {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--gray-dark);
+    margin-bottom: var(--spacing-xs);
+}
+
+.person-role {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+}
+
+/* Sections */
 #following, #watch, #recc, #notif, #people {
-    color: rgb(136, 108, 108);
-    background-color: transparent;
+    background: var(--white-pure);
+    padding: var(--spacing-lg);
+    border-radius: var(--radius-lg);
+    margin-bottom: var(--spacing-lg);
+    box-shadow: var(--shadow-soft);
+    text-align: left;
     text-decoration: none;
-    text-align: center;
-    display: block;
+    color: var(--text-primary);
+    border-left: 4px solid var(--red-primary);
+}
+
+/* List styling */
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+li {
+    padding: var(--spacing-sm) 0;
+    border-bottom: 1px solid var(--gray-light);
+}
+
+li:last-child {
+    border-bottom: none;
+}
+
+/* Links in lists */
+li a {
+    background: transparent;
+    color: var(--red-primary);
+    padding: var(--spacing-xs);
+    box-shadow: none;
+}
+
+li a:hover {
+    background: var(--yellow-light);
+    color: var(--gray-dark);
+    box-shadow: none;
+    transform: none;
+}
+
+/* Search/Filter */
+.search-bar {
+    max-width: 500px;
+    margin: 0 auto var(--spacing-xl);
+    display: flex;
+    gap: var(--spacing-sm);
+}
+
+.search-bar input {
+    flex: 1;
+    padding: var(--spacing-md);
+    border: 2px solid var(--gray-medium);
+    border-radius: var(--radius-md);
+    font-size: 1rem;
+}
+
+.search-bar input:focus {
+    border-color: var(--red-primary);
+    outline: none;
+}
+
+.search-bar button {
+    padding: var(--spacing-md) var(--spacing-xl);
+}
+
+/* Buttons */
+button {
+    color: var(--white-cream);
+    background: linear-gradient(180deg, var(--red-light) 0%, var(--red-primary) 100%);
+}
+
+button:hover {
+    background: var(--yellow-primary);
+    color: var(--gray-dark);
+}
+
+/* Pagination */
+.pagination {
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-sm);
+    margin-top: var(--spacing-xl);
+}
+
+.pagination a {
+    min-width: 40px;
+    height: 40px;
+    display: flex;
     align-items: center;
-    text-justify: left;
+    justify-content: center;
 }
 
-button , {
-    color: rgb(136, 108, 108);
-    background-color: transparent;
-    text-decoration: none;
+.pagination a.active {
+    background: var(--yellow-primary);
+    color: var(--gray-dark);
 }
 
-#main {
-    color: rgb(136, 108, 108);
+/* Results Info */
+.results-info {
+    text-align: center;
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-lg);
+}
+
+/* Alphabet Filter */
+.alphabet-filter {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--spacing-xs);
+    margin-bottom: var(--spacing-xl);
+}
+
+.alphabet-filter a {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    padding: 0;
 }

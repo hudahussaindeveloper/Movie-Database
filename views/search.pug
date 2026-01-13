@@ -1,36 +1,71 @@
-html
+doctype html
+html(lang="en")
     head
-        link(rel="stylesheet", href="/search.css")
-        title MooVie Database
-body
-    include header 
-        |
-        |
-        a#movies(href="/users/"+session.userId) Profile
+        meta(charset="UTF-8")
+        meta(name="viewport" content="width=device-width, initial-scale=1.0")
+        link(rel="stylesheet" href="/base.css")
+        link(rel="stylesheet" href="/search.css")
+        title MooVie Database - Search
 
-    div#main
-    form(action='/movies' method='get')
-        br
-        br
-        |Title
-        |
-        |
-        input(type="text" id="title" name="Title")
-        br
-        br
-        |Genre
-        br
-        div(class="checkboxes")
-            for g in genre
-                input(type='checkbox' name="Genre" value=g)
-                |#{g}
-                br 
-        br
-        br
-        |Actor
-        |
-        |
-        input(type="text" id="actors" name="Actor")
-        br
-        br
-        button(type='submit') Search
+    body
+        include header
+
+        //- Search Hero
+        .search-hero
+            h1 Search Movies
+            p Find your next favorite film
+
+        main#main
+            .search-form-container
+                form.search-form(action="/movies" method="get")
+                    
+                    //- Title Search
+                    .form-section
+                        .form-group
+                            label(for="title")
+                                | Movie Title
+                            input#title(
+                                type="text"
+                                name="Title"
+                                placeholder="Enter movie title..."
+                                autocomplete="off"
+                            )
+
+                    //- Genre Filter
+                    .form-section
+                        label Genre
+                        .genre-filters
+                            each g in genre
+                                label.genre-checkbox
+                                    input(type="checkbox" name="Genre" value=g)
+                                    span.genre-label= g
+
+                    //- Actor Search
+                    .form-section
+                        .form-group
+                            label(for="actors")
+                                | Actor Name
+                            input#actors(
+                                type="text"
+                                name="Actor"
+                                placeholder="Search by actor..."
+                                autocomplete="off"
+                            )
+
+                    //- Submit
+                    .form-actions
+                        button.btn-search(type="submit")
+                            | Search Movies
+                        a.btn-secondary(href="/movies") Browse All
+
+            //- Quick Links
+            .quick-links
+                h3 Popular Genres
+                .genre-tags
+                    a.genre-tag(href="/movies?Genre=Action") Action
+                    a.genre-tag(href="/movies?Genre=Comedy") Comedy
+                    a.genre-tag(href="/movies?Genre=Drama") Drama
+                    a.genre-tag(href="/movies?Genre=Horror") Horror
+                    a.genre-tag(href="/movies?Genre=Sci-Fi") Sci-Fi
+                    a.genre-tag(href="/movies?Genre=Romance") Romance
+                    a.genre-tag(href="/movies?Genre=Thriller") Thriller

@@ -1,137 +1,200 @@
-html
+doctype html
+html(lang="en")
     head
-        link(rel="stylesheet", href="/profile.css")
+        meta(charset="UTF-8")
+        meta(name="viewport" content="width=device-width, initial-scale=1.0")
+        link(rel="stylesheet" href="/base.css")
+        link(rel="stylesheet" href="/profile.css")
+        title= user.userName + " - MooVie Database"
+
+    body
+        include header
+
+        //- Profile Header
+        .profile-header
+            .user-avatar
+                span= user.userName.charAt(0).toUpperCase()
+            h1= user.userName
             
-        title MooVie Database
-body
-    include header
-        |
-        |
-        a#movies(href="/users/"+session.userId) Profile
+            if user.Contributing
+                span.contributing-badge Contributing Member
 
-    div#main
-        |  
-        h4 User Name: #{user.userName}
-        if (session.userId == user._id)
-            form
-                if user.Contributing
-                    | Contributing:
-                    input(type="radio" class="contributing" name="contribute" value="true,"+user._id checked) 
-                    br
-                    |Regular: 
-                    input(type="radio" class="contributing" name="contribute" value="false,"+user._id ) 
-                else 
-                    | Contributing:
-                    input(type="radio" class="contributing" name="contribute" value="true,"+user._id ) 
-                    br
-                    |Regular: 
-                    input(type="radio" class="contributing" name="contribute" value="false,"+user._id checked) 
-                br
-                br
-            br
+            //- Stats
+            .profile-stats
+                .stat
+                    span.stat-value= user.watchList ? user.watchList.length : 0
+                    span.stat-label Watchlist
+                .stat
+                    span.stat-value= user.Reviews ? user.Reviews.length : 0
+                    span.stat-label Reviews
+                .stat
+                    span.stat-value= user.peopleFollowing ? user.peopleFollowing.length : 0
+                    span.stat-label Following
 
-        
-            h4 People you are following
-            div#people
-                each person in user.peopleFollowing
-                    div
-                        br
-                        a(href='/people/'+person._id) #{person.Name}
-                        |
-                        |
-                        |
-                        button(type='button' class="unfollowPerson" value="/users/"+user._id+"/followedPeople/"+person._id id=person._id) Unfollow
-                        br
+        main#main
+            //- Own Profile View
+            if session && session.userId == user._id
                 
-            <br>
-            div#following
-                h4 Users you are following
-                each u in user.usersFollowing
-                    div
-                        br
-                        a(href='/users/'+u._id) #{u.userName}
-                        |
-                        |
-                        |
-                        button(type='button' class="unfollowUser" value="/users/"+user._id+"/followedUsers/"+u._id id=u._id) Unfollow 
-                        br
-                        
+                //- Account Settings
+                section.profile-section
+                    h3.section-title Account Settings
+                    .settings-card
+                        form.contributing-form
+                            label.setting-label Account Type
+                            .radio-group
+                                label.radio-option
+                                    input.contributing(
+                                        type="radio"
+                                        name="contribute"
+                                        value="true," + user._id
+                                        checked=user.Contributing
+                                    )
+                                    span Contributing 
+                                    small ( Can add movies and people )
+                                label.radio-option
+                                    input.contributing(
+                                        type="radio"
+                                        name="contribute"
+                                        value="false," + user._id
+                                        checked=!user.Contributing
+                                    )
+                                    span Regular 
+                                    small ( Browse and review only )
 
-            br
-            h4 Movies on Watch List
-            div#watch
-                each movie in user.watchList
-                    br
-                    pre
-                        a(href='/movies/' +movie._id) #{movie.Title}
-                        |
-                        |
-                        |
-                        button(type='button' class="removeMovieWatchList" id=movie._id value="/users/"+user._id+"/watchList/"+movie._id ) Remove
-                
+                //- Notifications
+                if user.Notifications && user.Notifications.length > 0
+                    section.profile-section
+                        h3.section-title
+                            | Notifications
+                            span.count-badge= user.Notifications.length
+                        .notifications-list#notif
+                            each notif in user.Notifications
+                                .notification-item
+                                    .notification-content
+                                        strong= notif.Name
+                                        span.notification-details= notif.Details
+                                    .notification-actions
+                                        if notif.Person
+                                            a.btn-small(href="/movies/" + notif.goTo) View
+                                        else
+                                            a.btn-small(href="/reviews/" + notif.goTo) View
+                                        button.btn-small.btn-ghost.deleteNotif(
+                                            type="button"
+                                            value="/users/" + user._id + "/notifications/" + notif._id
+                                            id=notif._id
+                                        ) Dismiss
 
-            h4 Recommended Movies
-            div#recc
-                each movie in user.Recommended
-                    br
-                    a(href='/movies/'+movie._id) #{movie.Title}
-                    br
-                    br
-                    
+                //- Watchlist
+                section.profile-section
+                    h3.section-title
+                        | Watchlist
+                        if user.watchList && user.watchList.length > 0
+                            span.count-badge= user.watchList.length
+                    .content-card#watch
+                        if user.watchList && user.watchList.length > 0
+                            .items-list
+                                each movie in user.watchList
+                                    .list-item
+                                        a.item-link(href="/movies/" + movie._id)= movie.Title
+                                        button.btn-small.btn-ghost.removeMovieWatchList(
+                                            type="button"
+                                            id=movie._id
+                                            value="/users/" + user._id + "/watchList/" + movie._id
+                                        ) Remove
+                        else
+                            .empty-state
+                                p No movies in your watchlist yet.
+                                a.btn-primary(href="/movies") Browse Movies
 
-            h4 Notifications
-            div#notif
-                each notif in user.Notifications
-                    br
-                    
-                    |
-                    |
-                    div
-                        if (notif.Person) 
-                            form(action='/movies/'+notif.goTo method="get")
-                                |
-                                |
-                                |#{notif.Name}
-                                |#{notif.Details}
-                                |
-                                button(type='submit' onclick='submit') View
-                                
-                        else 
-                            form(action='/reviews/'+notif.goTo method="get")
-                                |
-                                |
-                                |#{notif.Name}
-                                |#{notif.Details}
-                                |
-                                button(type='submit' onclick='submit') View
-                        button(type='button' class="deleteNotif" value="/users/"+user._id+"/notifications/"+notif._id id=notif._id)  Delete 
-                        br
-            br
-            br
-            br
-        else 
-            if session.loggedIn
-                if user.following
-                    div#userPage
-                        button(type='button' class="unfollowUser" value="/users/"+session.userId+"/followedUsers/"+user._id id=user._id) Remove from Followed Users
-                else  
-                    form(action="/users/"+session.userId+"/followedUsers" method="POST") 
-                        input(type="hidden" name="otherUserId" value=user._id)
-                        button(type="submit") Add to Followed Users
+                //- Recommendations
+                if user.Recommended && user.Recommended.length > 0
+                    section.profile-section
+                        h3.section-title Recommended For You
+                        .content-card#recc
+                            .recommendations-grid
+                                each movie in user.Recommended
+                                    a.recommendation-card(href="/movies/" + movie._id)
+                                        span.rec-title= movie.Title
+                                        if movie.Year
+                                            span.rec-year= movie.Year
 
-            h4 People #{user.userName} Follows: 
-            for person in user.peopleFollowing
-                |
-                |
-                a(href='/people/'+person._id) #{person.Name}
-                br
-                br
-                br
-            
-            h4 Reviews written by #{user.userName}
-            for review in user.Reviews
-                a(href='/reviews/'+review._id) #{review.reviewSummary}
+                //- People Following
+                section.profile-section
+                    h3.section-title
+                        | People You Follow
+                        if user.peopleFollowing && user.peopleFollowing.length > 0
+                            span.count-badge= user.peopleFollowing.length
+                    .content-card#people
+                        if user.peopleFollowing && user.peopleFollowing.length > 0
+                            .items-list
+                                each person in user.peopleFollowing
+                                    .list-item
+                                        a.item-link(href="/people/" + person._id)= person.Name
+                                        button.btn-small.btn-ghost.unfollowPerson(
+                                            type="button"
+                                            value="/users/" + user._id + "/followedPeople/" + person._id
+                                            id=person._id
+                                        ) Unfollow
+                        else
+                            .empty-state
+                                p You're not following any people yet.
+                                a.btn-primary(href="/people") Discover People
 
+                //- Users Following
+                section.profile-section
+                    h3.section-title
+                        | Users You Follow
+                        if user.usersFollowing && user.usersFollowing.length > 0
+                            span.count-badge= user.usersFollowing.length
+                    .content-card#following
+                        if user.usersFollowing && user.usersFollowing.length > 0
+                            .items-list
+                                each u in user.usersFollowing
+                                    .list-item
+                                        a.item-link(href="/users/" + u._id)= u.userName
+                                        button.btn-small.btn-ghost.unfollowUser(
+                                            type="button"
+                                            value="/users/" + user._id + "/followedUsers/" + u._id
+                                            id=u._id
+                                        ) Unfollow
+                        else
+                            .empty-state
+                                p You're not following any users yet.
 
-script(src='/profile.js')
+            //- Other User's Profile View
+            else
+                //- Follow Button
+                if session && session.loggedIn
+                    .follow-section
+                        if user.following
+                            button.btn-unfollow.unfollowUser(
+                                type="button"
+                                value="/users/" + session.userId + "/followedUsers/" + user._id
+                                id=user._id
+                            ) Unfollow User
+                        else
+                            form(action="/users/" + session.userId + "/followedUsers" method="POST")
+                                input(type="hidden" name="otherUserId" value=user._id)
+                                button.btn-follow(type="submit") Follow User
 
+                //- Their Following
+                if user.peopleFollowing && user.peopleFollowing.length > 0
+                    section.profile-section
+                        h3.section-title People #{user.userName} Follows
+                        .content-card
+                            .items-grid
+                                each person in user.peopleFollowing
+                                    a.grid-item(href="/people/" + person._id)= person.Name
+
+                //- Their Reviews
+                if user.Reviews && user.Reviews.length > 0
+                    section.profile-section
+                        h3.section-title Reviews by #{user.userName}
+                        .reviews-list
+                            each review in user.Reviews
+                                a.review-preview(href="/reviews/" + review._id)
+                                    span.review-title= review.reviewSummary
+                                    if review.Rating
+                                        span.review-rating= review.Rating + "/10"
+
+        script(src="/profile.js")

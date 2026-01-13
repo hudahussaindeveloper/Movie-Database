@@ -1,29 +1,53 @@
-html
+doctype html
+html(lang="en")
     head
-        link(rel="stylesheet", href="/movies.css")
-        title MooVie Database
-body
-    include header
+        meta(charset="UTF-8")
+        meta(name="viewport" content="width=device-width, initial-scale=1.0")
+        link(rel="stylesheet" href="/base.css")
+        link(rel="stylesheet" href="/movies.css")
+        title MooVie Database - Movies
 
-    div#main
-    br
-    br
-    for movie in movies
-        a(href='/movies/'+movie._id) #{movie.Title}
-        br
-        br
-        br
-        br
+    body
+        include header
 
+        main#main
+            .page-header
+                h1 Movies
+                if m.query && m.query.length > 0
+                    p.results-count Showing filtered results
 
+            //- Movie Grid
+            .movies-grid
+                each movie in movies
+                    a.movie-card(href="/movies/" + movie._id)
+                        .movie-poster-container
+                            if movie.Poster && movie.Poster !== "N/A"
+                                img.movie-poster(src=movie.Poster alt=movie.Title loading="lazy")
+                            else
+                                .movie-poster-placeholder
+                                    span= movie.Title.charAt(0)
+                            if movie.avgRating
+                                .rating-badge= movie.avgRating.toFixed(1)
+                        .movie-info
+                            h3.movie-title= movie.Title
+                            p.movie-year= movie.Year
+                            if movie.Genre && movie.Genre.length > 0
+                                .movie-genre
+                                    each genre in movie.Genre.slice(0, 3)
+                                        span.genre-tag= genre
 
-    if m.current > 1
-        - let url = "http://localhost:3000/movies?page=" + (m.current-1)
-        - if(m.query.length > 0){ url += "&" + m.query; }
-        a(href=url) Previous
-        | 
-    if(movies.length == 10)
-        - url = "http://localhost:3000/movies?page=" + (m.current+1)
-        - if(m.query.length > 0){ url += "&" + m.query; }
-        a(href=url) Next
+            //- Pagination
+            .pagination
+                if m.current > 1
+                    - let prevUrl = "/movies?page=" + (m.current - 1)
+                    - if(m.query && m.query.length > 0) { prevUrl += "&" + m.query; }
+                    a.btn-pagination(href=prevUrl)
+                        | Previous
 
+                span.page-info Page #{m.current}
+
+                if movies.length == 10
+                    - let nextUrl = "/movies?page=" + (m.current + 1)
+                    - if(m.query && m.query.length > 0) { nextUrl += "&" + m.query; }
+                    a.btn-pagination(href=nextUrl)
+                        | Next

@@ -1,18 +1,47 @@
-html
+doctype html
+html(lang="en")
     head
-        link(rel="stylesheet", href="/review.css")
-        title MooVie Database
-body
-    include header 
-        |
-        |
-        a#movies(href="/users/"+session.userId) Profile
+        meta(charset="UTF-8")
+        meta(name="viewport" content="width=device-width, initial-scale=1.0")
+        link(rel="stylesheet" href="/base.css")
+        link(rel="stylesheet" href="/review.css")
+        title= review.reviewSummary + " - MooVie Database"
 
-    div#main
-        h1= review.reviewSummary 
-        h3 Movie Name:
-        a(href="/movies/"+review.movieId._id)  #{review.movieId.Title}
-        h2= review.reviewText
-        h3 Written by 
-        a(href="/users/"+review.userId._id)  #{review.userId.userName}
-        h5= "Rating: " + review.Rating + "/10"
+    body
+        include header
+
+        main#main
+            article.review-card
+                //- Review Header
+                .review-header
+                    h1.review-title= review.reviewSummary
+                    .movie-link
+                        span Review for 
+                        a(href="/movies/" + review.movieId._id)= review.movieId.Title
+
+                //- Rating Display
+                .rating-display
+                    .rating-score
+                        span.rating-number= review.Rating
+                        span.rating-max /10
+                    .rating-label User Rating
+
+                //- Review Body
+                .review-body
+                    .review-text
+                        p= review.reviewText
+
+                //- Reviewer Info
+                .reviewer-info
+                    .reviewer-avatar
+                        span= review.userId.userName.charAt(0).toUpperCase()
+                    .reviewer-details
+                        span.reviewer-label Written by
+                        a.reviewer-name(href="/users/" + review.userId._id)= review.userId.userName
+
+            //- Back to Movie
+            .review-actions
+                a.btn-primary(href="/movies/" + review.movieId._id)
+                    | Back to Movie
+                a.btn-secondary(href="/users/" + review.userId._id)
+                    | See More Reviews

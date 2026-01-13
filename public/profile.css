@@ -1,58 +1,263 @@
-title {
-    color: rgb(248, 200, 136);
-    display: block;
-    align-content: center;
-}
+/* ========================================
+   MovieDB - User Profile Page
+   Popcorn Box Theme
+   ======================================== */
 
+@import url('base.css');
 
-h4,h1 {
-    color: rgb(207, 181, 64);
-    display: block;
-    align-content: center;
+/* Profile Header */
+.profile-header {
+    background: linear-gradient(135deg, var(--red-dark) 0%, var(--red-primary) 100%);
+    padding: var(--spacing-xxl) var(--spacing-xl);
     text-align: center;
-    text-decoration: underline;
-
+    color: var(--white-cream);
+    position: relative;
 }
 
-#main {
-    text-align: center;
-    display: block;
-    align-items: center;
+.profile-header::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: repeating-linear-gradient(
+        90deg,
+        var(--yellow-primary) 0px,
+        var(--yellow-primary) 30px,
+        var(--red-dark) 30px,
+        var(--red-dark) 60px
+    );
 }
 
-#header {
-    background-color: rgb(161, 116, 56);
-    padding: 10px;
-    color: rgb(243, 224, 224);
+h1 {
+    color: var(--white-cream);
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    margin-bottom: var(--spacing-sm);
 }
 
-a, a:link {
-    color: rgb(136, 108, 108);
-
+h4 {
+    color: var(--yellow-light);
+    font-weight: 400;
     text-decoration: none;
-    background-color: rgb(161, 116, 56);
-    color: rgb(243, 224, 224);
-    padding: 10px;
-    border-radius: 15px 15px 15px 15px;
-  }
+    margin-bottom: 0;
+}
 
+/* Main Content */
+#main {
+    padding: var(--spacing-xl);
+    text-align: left;
+}
 
+/* Section Headings */
+h4 {
+    color: var(--red-primary);
+    font-size: 1.3rem;
+    margin-top: var(--spacing-xl);
+    margin-bottom: var(--spacing-md);
+    padding-bottom: var(--spacing-sm);
+    border-bottom: 2px solid var(--yellow-primary);
+    display: inline-block;
+    text-decoration: none;
+    text-align: left;
+}
+
+/* Content Sections */
 #following, #watch, #recc, #notif, #people {
-    color: rgb(136, 108, 108);
-    background-color: transparent;
+    background: var(--white-pure);
+    padding: var(--spacing-lg);
+    border-radius: var(--radius-lg);
+    margin-bottom: var(--spacing-lg);
+    box-shadow: var(--shadow-soft);
+    text-align: left;
     text-decoration: none;
-    text-align: center;
-    display: block;
+    color: var(--text-primary);
+}
+
+#following {
+    border-left: 4px solid var(--red-primary);
+}
+
+#watch {
+    border-left: 4px solid var(--yellow-primary);
+}
+
+#recc {
+    border-left: 4px solid var(--red-light);
+}
+
+#notif {
+    border-left: 4px solid var(--yellow-dark);
+}
+
+#people {
+    border-left: 4px solid var(--red-primary);
+}
+
+/* List Items */
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+li {
+    padding: var(--spacing-sm) 0;
+    border-bottom: 1px solid var(--gray-light);
+    display: flex;
     align-items: center;
-    text-justify: left;
+    justify-content: space-between;
+    gap: var(--spacing-md);
 }
 
-button, input {
-    color: rgb(136, 108, 108);
-    background-color: transparent;
-    text-decoration: none;
+li:last-child {
+    border-bottom: none;
 }
 
-#main {
-    color: rgb(136, 108, 108);
+/* Item Links */
+li a {
+    flex: 1;
+    background: transparent;
+    color: var(--red-primary);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    box-shadow: none;
+    text-align: left;
+}
+
+li a:hover {
+    background: var(--yellow-light);
+    color: var(--gray-dark);
+    box-shadow: none;
+    transform: none;
+}
+
+/* Action Buttons */
+button {
+    padding: var(--spacing-xs) var(--spacing-md);
+    font-size: 0.85rem;
+    flex-shrink: 0;
+}
+
+/* Notifications */
+.notification-item {
+    background: linear-gradient(90deg, var(--yellow-light) 0%, var(--white-pure) 100%);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-md);
+    margin-bottom: var(--spacing-sm);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-md);
+}
+
+.notification-item .message {
+    flex: 1;
+    color: var(--text-primary);
+}
+
+.notification-item button {
+    background: transparent;
+    color: var(--red-primary);
+    border: 1px solid var(--red-primary);
+    padding: var(--spacing-xs) var(--spacing-sm);
+}
+
+.notification-item button:hover {
+    background: var(--red-primary);
+    color: var(--white-cream);
+}
+
+/* Watchlist Grid */
+.watchlist-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: var(--spacing-md);
+}
+
+.watchlist-item {
+    background: var(--gray-light);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-md);
+    text-align: center;
+    transition: all var(--transition-normal);
+}
+
+.watchlist-item:hover {
+    background: var(--yellow-light);
+    transform: translateY(-4px);
+}
+
+/* Recommendations Section */
+.recommendations-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: var(--spacing-md);
+}
+
+.recommendation-card {
+    background: linear-gradient(135deg, var(--white-pure) 0%, var(--gray-light) 100%);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-md);
+    text-align: center;
+    border: 2px solid transparent;
+    transition: all var(--transition-normal);
+}
+
+.recommendation-card:hover {
+    border-color: var(--yellow-primary);
+    box-shadow: 0 0 15px var(--yellow-glow);
+}
+
+/* Contributing User Badge */
+.contributing-badge {
+    display: inline-block;
+    background: var(--yellow-primary);
+    color: var(--gray-dark);
+    padding: var(--spacing-xs) var(--spacing-md);
+    border-radius: var(--radius-full);
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-left: var(--spacing-sm);
+}
+
+/* Stats Row */
+.profile-stats {
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-xl);
+    margin-top: var(--spacing-lg);
+}
+
+.stat {
+    text-align: center;
+}
+
+.stat-value {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--yellow-primary);
+    display: block;
+}
+
+.stat-label {
+    font-size: 0.85rem;
+    color: var(--white-cream);
+    opacity: 0.8;
+}
+
+/* Empty State */
+.empty-section {
+    text-align: center;
+    padding: var(--spacing-xl);
+    color: var(--text-secondary);
+}
+
+.empty-section p {
+    margin-bottom: var(--spacing-md);
+}
+
+/* Form Elements */
+input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--red-primary);
 }

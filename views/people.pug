@@ -1,19 +1,32 @@
-html
+doctype html
+html(lang="en")
     head
-        link(rel="stylesheet", href="/people.css")
-        title MooVie Database
-body
-    include header
+        meta(charset="UTF-8")
+        meta(name="viewport" content="width=device-width, initial-scale=1.0")
+        link(rel="stylesheet" href="/base.css")
+        link(rel="stylesheet" href="/people.css")
+        title MooVie Database - People
 
-    div#main
+    body
+        include header
 
-    h1 People
+        main#main
+            .page-header
+                h1 People
+                p.page-subtitle Actors, Directors, and Writers
 
-    for person in people 
-        a(href="/people/"+person._id) #{person.Name}
-        br
-        br
-        br
-
-    
-    
+            //- People Grid
+            .people-grid
+                each person in people
+                    a.person-card(href="/people/" + person._id)
+                        .person-avatar
+                            span= person.Name.charAt(0).toUpperCase()
+                        .person-info
+                            h3.person-name= person.Name
+                            .person-roles
+                                if person.Acted && person.Acted.length > 0
+                                    span.role-badge.actor Actor
+                                if person.Directed && person.Directed.length > 0
+                                    span.role-badge.director Director
+                                if person.Wrote && person.Wrote.length > 0
+                                    span.role-badge.writer Writer

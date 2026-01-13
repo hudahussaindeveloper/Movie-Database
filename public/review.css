@@ -1,70 +1,294 @@
+/* ========================================
+   MovieDB - Review Page
+   Popcorn Box Theme
+   ======================================== */
 
-title {
-    color: rgb(248, 200, 136);
-    display: block;
-    align-content: center;
-}
+@import url('base.css');
 
-
+/* Main Content */
 #main {
+    padding: var(--spacing-xl);
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* Page Header */
+h1 {
     text-align: center;
-    display: block;
-    align-items: center;
-    color: rgb(161, 116, 56);
-    margin-left: 20px;
-    padding: 10px;
-}
-
-#header {
-    background-color: rgb(161, 116, 56);
-    padding: 10px;
-    color: rgb(243, 224, 224);
-}
-
-a, a:link {
-    color: rgb(136, 108, 108);
-
-    text-decoration: none;
-    background-color: rgb(161, 116, 56);
-    color: rgb(243, 224, 224);
-    padding: 10px;
-    border-radius: 15px 15px 15px 15px;
-  }
-
-title {
-    color: rgb(248, 200, 136);
-    display: block;
-    align-content: left;
-}
-
-
-h4,h3,h1,h5 {
-    color: rgb(207, 181, 64);
-    display: block;
-    align-content: center;
-    text-align: center;
-    text-decoration: underline;
-
-}
-
-a, a:link {
-    color: rgb(136, 108, 108);
-
-    text-decoration: none;
-    background-color: rgb(161, 116, 56);
-    color: rgb(243, 224, 224);
-    padding: 10px;
-    border-radius: 15px 15px 15px 15px;
-  }
-
-
-button {
-    color: rgb(136, 108, 108);
-    background-color: transparent;
-    text-decoration: none;
+    margin-bottom: var(--spacing-lg);
 }
 
 h2 {
-    color: rgb(161, 116, 56);
+    color: var(--red-primary);
+    text-align: center;
+    margin-bottom: var(--spacing-md);
 }
 
+h3, h4, h5 {
+    text-align: center;
+    text-decoration: none;
+    margin-bottom: var(--spacing-md);
+}
+
+h3 {
+    color: var(--red-primary);
+    font-size: 1.5rem;
+}
+
+h4 {
+    color: var(--yellow-dark);
+    font-size: 1.2rem;
+}
+
+h5 {
+    color: var(--text-secondary);
+    font-size: 1rem;
+    font-weight: 400;
+}
+
+/* Review Card */
+.review-card {
+    background: var(--white-pure);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    box-shadow: var(--shadow-medium);
+    margin-bottom: var(--spacing-xl);
+}
+
+.review-header {
+    background: linear-gradient(135deg, var(--red-dark) 0%, var(--red-primary) 100%);
+    padding: var(--spacing-xl);
+    color: var(--white-cream);
+    position: relative;
+}
+
+.review-header::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--yellow-primary);
+}
+
+.review-header h3 {
+    color: var(--white-cream);
+    margin: 0;
+}
+
+.review-header .movie-link {
+    color: var(--yellow-light);
+    background: transparent;
+    padding: 0;
+    box-shadow: none;
+    font-size: 1rem;
+}
+
+.review-header .movie-link:hover {
+    color: var(--yellow-primary);
+    background: transparent;
+}
+
+/* Rating Display */
+.rating-display {
+    background: var(--yellow-primary);
+    color: var(--gray-dark);
+    padding: var(--spacing-lg);
+    text-align: center;
+    border-bottom: 1px solid var(--gray-light);
+}
+
+.rating-number {
+    font-size: 3.5rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.rating-max {
+    font-size: 1.2rem;
+    opacity: 0.7;
+}
+
+.rating-label {
+    font-size: 0.9rem;
+    margin-top: var(--spacing-xs);
+    opacity: 0.8;
+}
+
+/* Star Rating Visual */
+.stars-visual {
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-xs);
+    margin-top: var(--spacing-sm);
+}
+
+.star {
+    width: 24px;
+    height: 24px;
+    color: var(--gray-dark);
+}
+
+.star.filled {
+    color: var(--red-primary);
+}
+
+.star.half {
+    background: linear-gradient(90deg, var(--red-primary) 50%, var(--gray-medium) 50%);
+    -webkit-background-clip: text;
+    background-clip: text;
+}
+
+/* Review Body */
+.review-body {
+    padding: var(--spacing-xl);
+}
+
+.review-summary {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--gray-dark);
+    margin-bottom: var(--spacing-lg);
+    padding-bottom: var(--spacing-md);
+    border-bottom: 2px dashed var(--gray-light);
+}
+
+.review-text {
+    color: var(--text-primary);
+    line-height: 1.8;
+    font-size: 1.05rem;
+}
+
+/* Reviewer Info */
+.reviewer-info {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    padding: var(--spacing-lg);
+    background: var(--gray-light);
+    border-top: 1px solid var(--gray-medium);
+}
+
+.reviewer-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--red-light) 0%, var(--red-primary) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--white-cream);
+    font-weight: 700;
+    font-size: 1.2rem;
+}
+
+.reviewer-name {
+    font-weight: 600;
+    color: var(--gray-dark);
+}
+
+.reviewer-name a {
+    background: transparent;
+    color: var(--red-primary);
+    padding: 0;
+    box-shadow: none;
+}
+
+.reviewer-name a:hover {
+    color: var(--yellow-dark);
+    background: transparent;
+}
+
+.review-date {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+}
+
+/* Movie Info in Review */
+.movie-info-mini {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-lg);
+    padding: var(--spacing-lg);
+    background: var(--white-pure);
+    border-radius: var(--radius-lg);
+    margin-bottom: var(--spacing-lg);
+    box-shadow: var(--shadow-soft);
+}
+
+.movie-poster-mini {
+    width: 80px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: var(--radius-md);
+}
+
+.movie-details-mini h4 {
+    text-align: left;
+    margin-bottom: var(--spacing-xs);
+}
+
+.movie-details-mini p {
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+/* Action Buttons */
+.review-actions {
+    display: flex;
+    gap: var(--spacing-md);
+    justify-content: center;
+    padding: var(--spacing-lg);
+    border-top: 1px solid var(--gray-light);
+}
+
+.helpful-btn {
+    background: transparent;
+    color: var(--text-secondary);
+    border: 1px solid var(--gray-medium);
+}
+
+.helpful-btn:hover {
+    background: var(--yellow-light);
+    border-color: var(--yellow-primary);
+    color: var(--gray-dark);
+}
+
+.helpful-btn.active {
+    background: var(--yellow-primary);
+    border-color: var(--yellow-dark);
+    color: var(--gray-dark);
+}
+
+/* Related Reviews */
+.related-reviews {
+    margin-top: var(--spacing-xxl);
+}
+
+.related-reviews h3 {
+    margin-bottom: var(--spacing-lg);
+}
+
+.review-mini {
+    background: var(--white-pure);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-md);
+    margin-bottom: var(--spacing-md);
+    border-left: 3px solid var(--red-primary);
+}
+
+.review-mini:hover {
+    border-left-color: var(--yellow-primary);
+}
+
+/* Empty State */
+.no-review {
+    text-align: center;
+    padding: var(--spacing-xxl);
+    color: var(--text-secondary);
+}
+
+.no-review h3 {
+    color: var(--red-primary);
+}

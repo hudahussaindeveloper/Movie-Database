@@ -1,18 +1,42 @@
-html
+doctype html
+html(lang="en")
     head
-        link(rel="stylesheet", href="/movies.css")
-        title MooVie Database
-body
-    include header
+        meta(charset="UTF-8")
+        meta(name="viewport" content="width=device-width, initial-scale=1.0")
+        link(rel="stylesheet" href="/base.css")
+        link(rel="stylesheet" href="/movies.css")
+        title MooVie Database - Search Results
 
-    div#main
-    br
-    br
-    h1 Search Results
-    br
-    for movie in movies
-        a(href='/movies/example') #{movie.Title}
-        br
-        br
-        br
-        br
+    body
+        include header
+
+        main#main
+            .page-header
+                h1 Search Results
+                if movies && movies.length > 0
+                    p.results-count Found #{movies.length} movie(s)
+                a.btn-secondary(href="/search") New Search
+
+            if movies && movies.length > 0
+                .movies-grid
+                    each movie in movies
+                        a.movie-card(href="/movies/" + movie._id)
+                            .movie-poster-container
+                                if movie.Poster && movie.Poster !== "N/A"
+                                    img.movie-poster(src=movie.Poster alt=movie.Title loading="lazy")
+                                else
+                                    .movie-poster-placeholder
+                                        span= movie.Title.charAt(0)
+                            .movie-info
+                                h3.movie-title= movie.Title
+                                if movie.Year
+                                    p.movie-year= movie.Year
+                                if movie.Genre && movie.Genre.length > 0
+                                    .movie-genre
+                                        each genre in movie.Genre.slice(0, 3)
+                                            span.genre-tag= genre
+            else
+                .empty-state
+                    h2 No Results Found
+                    p Try adjusting your search criteria
+                    a.btn-primary(href="/search") Search Again

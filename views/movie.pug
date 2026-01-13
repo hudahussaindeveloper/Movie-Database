@@ -1,119 +1,177 @@
-html
+doctype html
+html(lang="en")
     head
-        link(rel="stylesheet", href="/movie.css")
-        title MooVie Database
-body
-    include header
-        |
-        |
-        a#movies(href="/users/"+session.userId) Profile
+        meta(charset="UTF-8")
+        meta(name="viewport" content="width=device-width, initial-scale=1.0")
+        link(rel="stylesheet" href="/base.css")
+        link(rel="stylesheet" href="/movie.css")
+        title= movie.Title + " - MooVie Database"
 
-    div#main
-    br
-    if session.loggedIn
-        if movie.watched
-            div
-                button(type='button' class="removeMovieWatchList" value=""+session.userId+","+movie._id id="removeWatch") Remove from Watch List
-        else    
-            form(action="/users/"+session.userId+"/watchList" method="POST") 
-                input(type="hidden" name="movieId" value=movie._id)
-                button(type="submit") Add to Watch List
+    body
+        include header
 
-    h1= movie.Title
-    img#i(src=''+movie.Poster)
-    h5 Year: #{movie.Year}  Released: #{movie.Released} Runtime: #{movie.Runtime}
-    h3 Rating: #{movie.Rated}
+        main#main
+            //- Movie Hero Section
+            .movie-hero
+                .movie-hero-content
+                    .movie-poster-wrapper
+                        if movie.Poster && movie.Poster !== "N/A"
+                            img#i.movie-poster(src=movie.Poster alt=movie.Title)
+                        else
+                            .movie-poster-placeholder
+                                span= movie.Title.charAt(0)
 
-    h3 Genres
-    div#genres 
-        for genre in movie.Genre
-            a(href="/movies?Genre="+genre) #{genre}
-            |
-            |
-            |
-            |
-            |
-    div#directors
-        h3 Directors
+                    .movie-details
+                        h1.movie-title= movie.Title
+                        
+                        .movie-meta
+                            span.meta-item
+                                strong Year: 
+                                | #{movie.Year}
+                            span.meta-item
+                                strong Released: 
+                                | #{movie.Released}
+                            span.meta-item
+                                strong Runtime: 
+                                | #{movie.Runtime}
+                            if movie.Rated
+                                span.meta-item
+                                    strong Rated: 
+                                    | #{movie.Rated}
 
-        for director in movie.Director
-            a(href="/people/"+director._id) #{director.Name}
-            br
-            br
-            br
-    div#writers
-        h3 Writers
-        for writer in movie.Writer
-            a(href="/people/"+writer._id) #{writer.Name}
-            br
-            br
-            br
-    div#actors
-        h3 Actors 
-        for actors in movie.Actors
-            a(href="/people/"+actors._id) #{actors.Name}
-            br
-            br
-            br
+                        //- Watchlist Button
+                        if session && session.loggedIn
+                            .watchlist-actions
+                                if movie.watched
+                                    button.watchlist-btn.added(
+                                        type="button"
+                                        class="removeMovieWatchList"
+                                        value=session.userId + "," + movie._id
+                                        id="removeWatch"
+                                    )
+                                        | Remove from Watchlist
+                                else
+                                    form(action="/users/" + session.userId + "/watchList" method="POST")
+                                        input(type="hidden" name="movieId" value=movie._id)
+                                        button.watchlist-btn(type="submit")
+                                            | Add to Watchlist
 
-    br
-    br
-    h4 Plot
-    p#plot #{movie.Plot}
-    h4 Awards
-    div#awards 
-        | #{movie.Awards}
-        br
-    div#similar
-        if(movie.similarMovies.length>0)
-            h5 Similar movies 
-            for m in movie.similarMovies
-                a(href="/movies/"+m._id) #{m.Title}
-                br
-                br
-                br
+            //- Main Content
+            .movie-content
+                //- Genres
+                section.movie-section
+                    h3.section-title Genres
+                    .genre-tags
+                        each genre in movie.Genre
+                            a.genre-tag(href="/movies?Genre=" + genre)= genre
 
-    h4#r Reviews 
-    div#reviews
-        dl
-            for review in movie.Reviews 
-                dt
-                    a(href="/reviews/"+review._id) #{review.reviewSummary}
-                        p#ratings Rating #{review.Rating}
-                br
-                br
-                |
-                |
-                dd
-                    a(href="/users/"+review.userId._id)  #{review.userId.userName}
-                br 
-    div#addReview 
-        h4 Add Review
-        form#f(action="/reviews" method="POST")
-            p 
-                |Review Summary:   
-                |
-                |
-                input(type='text', name='reviewSummary', value='' required)
-                br
-                br
-                |   Review
-                |
-                |
-                br
-                textarea#review(form="f" name='reviewText', value='' required)
-                br
-                br
-                |   Rating
-                |
-                |
-                input(type = 'number' ,min = 1, max = 10 form='f' name="Rating" required)
-                br
-                br
-                input(type="hidden" name="movieId" value=movie._id)
-                input(type="hidden" name="userId" value=session.userId)
-                input(type = 'submit')
-                br
-                br
+                //- Plot
+                section.movie-section
+                    h3.section-title Plot
+                    p.plot-text= movie.Plot
 
-script(src='/movie.js')
+                //- Awards
+                if movie.Awards && movie.Awards !== "N/A"
+                    section.movie-section.awards-section
+                        h3.section-title Awards
+                        p.awards-text= movie.Awards
+
+                //- Cast & Crew Grid
+                .cast-crew-grid
+                    //- Directors
+                    if movie.Director && movie.Director.length > 0
+                        section.crew-section
+                            h3.section-title Directors
+                            .people-list
+                                each director in movie.Director
+                                    a.person-link(href="/people/" + director._id)= director.Name
+
+                    //- Writers
+                    if movie.Writer && movie.Writer.length > 0
+                        section.crew-section
+                            h3.section-title Writers
+                            .people-list
+                                each writer in movie.Writer
+                                    a.person-link(href="/people/" + writer._id)= writer.Name
+
+                    //- Actors
+                    if movie.Actors && movie.Actors.length > 0
+                        section.crew-section
+                            h3.section-title Cast
+                            .people-list
+                                each actor in movie.Actors
+                                    a.person-link(href="/people/" + actor._id)= actor.Name
+
+                //- Similar Movies
+                if movie.similarMovies && movie.similarMovies.length > 0
+                    section.movie-section
+                        h3.section-title Similar Movies
+                        .similar-grid
+                            each m in movie.similarMovies
+                                a.similar-movie(href="/movies/" + m._id)= m.Title
+
+                //- Reviews Section
+                section.reviews-section
+                    h3.section-title Reviews
+                    
+                    if movie.Reviews && movie.Reviews.length > 0
+                        .reviews-list
+                            each review in movie.Reviews
+                                article.review-card
+                                    .review-header
+                                        a.review-title(href="/reviews/" + review._id)= review.reviewSummary
+                                        .review-rating
+                                            span.rating-value= review.Rating
+                                            span.rating-max /10
+                                    .review-footer
+                                        span.review-author
+                                            | by 
+                                            a(href="/users/" + review.userId._id)= review.userId.userName
+                    else
+                        .empty-reviews
+                            p No reviews yet. Be the first to review!
+
+                    //- Add Review Form
+                    if session && session.loggedIn
+                        .add-review-card
+                            h4 Write a Review
+                            form#review-form(action="/reviews" method="POST")
+                                .form-group
+                                    label(for="reviewSummary") Review Title
+                                    input#reviewSummary(
+                                        type="text"
+                                        name="reviewSummary"
+                                        placeholder="Sum up your thoughts..."
+                                        required
+                                    )
+
+                                .form-group
+                                    label(for="reviewText") Your Review
+                                    textarea#review(
+                                        name="reviewText"
+                                        placeholder="What did you think of the movie?"
+                                        rows="5"
+                                        required
+                                    )
+
+                                .form-row
+                                    .form-group.rating-input
+                                        label(for="Rating") Rating
+                                        .rating-input-wrapper
+                                            input#Rating(
+                                                type="number"
+                                                name="Rating"
+                                                min="1"
+                                                max="10"
+                                                placeholder="1-10"
+                                                required
+                                            )
+                                            span.rating-suffix /10
+
+                                input(type="hidden" name="movieId" value=movie._id)
+                                input(type="hidden" name="userId" value=session.userId)
+
+                                button.btn-submit(type="submit")
+                                    | Submit Review
+
+        script(src="/movie.js")

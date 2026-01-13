@@ -1,45 +1,398 @@
-title {
-    color: rgb(248, 200, 136);
-    display: block;
-    align-content: center;
-}
+/* ========================================
+   MovieDB - Contribute Page
+   Popcorn Box Theme
+   ======================================== */
 
+@import url('base.css');
 
+/* Main Content */
 #main {
+    padding: var(--spacing-xl);
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* Page Header */
+.contribute-header {
     text-align: center;
-    display: block;
+    margin-bottom: var(--spacing-xxl);
+}
+
+.contribute-header h1 {
+    margin-bottom: var(--spacing-sm);
+}
+
+.contribute-header p {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+}
+
+/* Contribution Type Selector */
+.contribution-tabs {
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-xl);
+}
+
+.tab-btn {
+    padding: var(--spacing-md) var(--spacing-xl);
+    font-size: 1rem;
+    background: var(--white-pure);
+    color: var(--text-secondary);
+    border: 2px solid var(--gray-medium);
+}
+
+.tab-btn:hover {
+    border-color: var(--red-primary);
+    color: var(--red-primary);
+}
+
+.tab-btn.active {
+    background: var(--red-primary);
+    color: var(--white-cream);
+    border-color: var(--red-dark);
+}
+
+/* Form Container */
+.contribute-form {
+    background: var(--white-pure);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-xxl);
+    box-shadow: var(--shadow-medium);
+    position: relative;
+    overflow: hidden;
+}
+
+.contribute-form::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: repeating-linear-gradient(
+        90deg,
+        var(--red-primary) 0px,
+        var(--red-primary) 20px,
+        var(--white-pure) 20px,
+        var(--white-pure) 40px
+    );
+}
+
+/* Form Sections */
+.form-section {
+    margin-bottom: var(--spacing-xl);
+    padding-bottom: var(--spacing-xl);
+    border-bottom: 1px dashed var(--gray-medium);
+}
+
+.form-section:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.form-section h3 {
+    color: var(--red-primary);
+    font-size: 1.2rem;
+    margin-bottom: var(--spacing-lg);
+    display: flex;
     align-items: center;
-    color: rgb(161, 116, 56);
-    margin-left: 20px;
-    padding: 10px;
+    gap: var(--spacing-sm);
 }
 
-#header {
-    background-color: rgb(161, 116, 56);
-    padding: 10px;
-    color: rgb(243, 224, 224);
+.section-number {
+    background: var(--yellow-primary);
+    color: var(--gray-dark);
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    font-weight: 700;
 }
 
-a, a:link {
-    color: rgb(136, 108, 108);
-
-    text-decoration: none;
-    background-color: rgb(161, 116, 56);
-    color: rgb(243, 224, 224);
-    padding: 10px;
-    border-radius: 15px 15px 15px 15px;
-  }
-
-
-button {
-    color: rgb(136, 108, 108);
-    background-color: transparent;
-    text-decoration: none;
+/* Form Grid */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-lg);
 }
 
-#plot {
-    height:100px;
-    width: 400px;
-    font-size:8pt;
+.form-grid.single {
+    grid-template-columns: 1fr;
 }
 
+/* Form Groups */
+.form-group {
+    margin-bottom: var(--spacing-md);
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    color: var(--gray-dark);
+    margin-bottom: var(--spacing-xs);
+}
+
+.form-group label .required {
+    color: var(--red-primary);
+}
+
+/* Input Styling */
+input[type="text"],
+input[type="number"],
+input[type="url"],
+select {
+    width: 100%;
+    padding: var(--spacing-md);
+    border: 2px solid var(--gray-medium);
+    border-radius: var(--radius-md);
+    font-size: 1rem;
+    transition: all var(--transition-fast);
+}
+
+input:focus,
+select:focus {
+    border-color: var(--red-primary);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(196, 30, 58, 0.15);
+}
+
+/* Textarea */
+textarea, #plot {
+    width: 100%;
+    min-height: 120px;
+    padding: var(--spacing-md);
+    border: 2px solid var(--gray-medium);
+    border-radius: var(--radius-md);
+    font-size: 1rem;
+    font-family: inherit;
+    resize: vertical;
+    transition: all var(--transition-fast);
+}
+
+textarea:focus, #plot:focus {
+    border-color: var(--red-primary);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(196, 30, 58, 0.15);
+}
+
+/* People Selector */
+.people-selector {
+    position: relative;
+}
+
+.people-input-row {
+    display: flex;
+    gap: var(--spacing-sm);
+}
+
+.people-input-row input {
+    flex: 1;
+}
+
+.people-input-row button {
+    flex-shrink: 0;
+    padding: var(--spacing-sm) var(--spacing-md);
+}
+
+/* Autocomplete Dropdown */
+.autocomplete-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--white-pure);
+    border: 2px solid var(--gray-medium);
+    border-top: none;
+    border-radius: 0 0 var(--radius-md) var(--radius-md);
+    box-shadow: var(--shadow-medium);
+    z-index: 10;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.autocomplete-item {
+    padding: var(--spacing-sm) var(--spacing-md);
+    cursor: pointer;
+    border-bottom: 1px solid var(--gray-light);
+}
+
+.autocomplete-item:hover {
+    background: var(--yellow-light);
+}
+
+.autocomplete-item:last-child {
+    border-bottom: none;
+}
+
+/* Selected People Tags */
+.selected-people {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+    margin-top: var(--spacing-sm);
+}
+
+.person-tag {
+    background: var(--yellow-light);
+    color: var(--gray-dark);
+    padding: var(--spacing-xs) var(--spacing-md);
+    border-radius: var(--radius-full);
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+}
+
+.person-tag button {
+    background: transparent;
+    color: var(--red-primary);
+    border: none;
+    padding: 0;
+    width: 20px;
+    height: 20px;
+    font-size: 1.2rem;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: none;
+}
+
+.person-tag button:hover {
+    color: var(--red-dark);
+    background: transparent;
+}
+
+/* Genre Checkboxes */
+.genre-checkboxes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+}
+
+.genre-checkbox {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    background: var(--gray-light);
+    padding: var(--spacing-xs) var(--spacing-md);
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.genre-checkbox:hover {
+    background: var(--yellow-light);
+}
+
+.genre-checkbox input {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--red-primary);
+}
+
+.genre-checkbox.checked {
+    background: var(--red-primary);
+    color: var(--white-cream);
+}
+
+/* Form Actions */
+.form-actions {
+    display: flex;
+    gap: var(--spacing-md);
+    justify-content: center;
+    margin-top: var(--spacing-xl);
+    padding-top: var(--spacing-xl);
+    border-top: 2px solid var(--gray-light);
+}
+
+.form-actions button[type="submit"] {
+    padding: var(--spacing-md) var(--spacing-xxl);
+    font-size: 1.1rem;
+}
+
+.form-actions button[type="reset"] {
+    background: transparent;
+    color: var(--text-secondary);
+    border: 2px solid var(--gray-medium);
+}
+
+.form-actions button[type="reset"]:hover {
+    border-color: var(--red-primary);
+    color: var(--red-primary);
+    background: transparent;
+}
+
+/* Help Text */
+.help-text {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-top: var(--spacing-xs);
+}
+
+/* Validation States */
+.form-group.error input,
+.form-group.error textarea,
+.form-group.error select {
+    border-color: var(--red-primary);
+}
+
+.form-group.error .error-message {
+    color: var(--red-primary);
+    font-size: 0.85rem;
+    margin-top: var(--spacing-xs);
+}
+
+.form-group.success input,
+.form-group.success textarea,
+.form-group.success select {
+    border-color: #22c55e;
+}
+
+/* Success Message */
+.success-banner {
+    background: linear-gradient(135deg, var(--yellow-light) 0%, var(--yellow-primary) 100%);
+    padding: var(--spacing-lg);
+    border-radius: var(--radius-lg);
+    text-align: center;
+    margin-bottom: var(--spacing-xl);
+    border: 2px solid var(--yellow-dark);
+}
+
+.success-banner h3 {
+    color: var(--gray-dark);
+    margin-bottom: var(--spacing-sm);
+}
+
+.success-banner p {
+    color: var(--gray-dark);
+    opacity: 0.8;
+    margin: 0;
+}
+
+/* Add New Person Inline */
+.add-new-person {
+    background: var(--gray-light);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-md);
+    margin-top: var(--spacing-md);
+}
+
+.add-new-person h4 {
+    font-size: 1rem;
+    color: var(--red-primary);
+    margin-bottom: var(--spacing-sm);
+}
+
+.add-new-person .form-row {
+    display: flex;
+    gap: var(--spacing-sm);
+}
+
+.add-new-person input {
+    flex: 1;
+}
